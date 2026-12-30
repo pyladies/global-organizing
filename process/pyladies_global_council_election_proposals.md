@@ -1,5 +1,7 @@
 ### Translation
 
+**NOTICE (2026-12-30): with the development of the new charter, we'll be reviewing & updating this process.**
+
 We have worked to translate this proposal into the following languages listed below. If you would like translation in another language please email `info@pyladies.com` or comment on this issue.
 
 - [Arabic - Done](https://docs.google.com/document/d/1XySeUgFTuV6DpIeimUOGSWs8iUDjILPGxKdUAAw6Vok/edit?usp=sharing)
