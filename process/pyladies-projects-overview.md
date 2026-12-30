@@ -1,5 +1,7 @@
 # PyLadies Projects
 
+**NOTICE (2026-12-30): with the development of the new charter, we'll be reviewing & updating this process.**
+
 The PyLadies Project teams were kick started in an effort to provide other means of participation for PyLadies members while also increasing the ability of PyLadies to manage itself as an open source project. See the [Request for Comment issue](https://github.com/pyladies/global-organizing/issues/33) for information.
 
 ## Contributing to a Project 
