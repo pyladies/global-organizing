@@ -11,7 +11,7 @@ to create a a `pyladies_twitter_handles.csv` list including:
 
 ## To Run
 
-1. Register [a twitter app](developer.twtter.com) and insert the following values in the `.env`
+1. Register [a twitter app](https://developer.twitter.com) and insert the following values in the `.env`
 file: `CLIENT_ID`, `CLIENT_SECRET`
 2. Ensure you have installed the libraries from `requirements.txt` via `pip install -r
 requirements.txt`

@@ -31,7 +31,7 @@ or contact that project team directly.
 ## To start a project
 
 1. Open up a new issue outlining the scope of the project, project team members information, and
-other requested details with [this template](.github/ISSUE_TEMPLATE/project-proposal.md).
+other requested details with [this template](../.github/ISSUE_TEMPLATE/project-proposal.md).
 
 2. Solicit feedback and members in the [PyLadies Slack](https://slackin.pyladies.com/) using the
 channels #general and #project-proposals.
