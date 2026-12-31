@@ -20,7 +20,6 @@ If no, please explain which project this would replace or update (for example, m
 - [ ] Yes
 - [ ] No
 
-
 ## What is the name and focus area of this project?
 <!-- 
 Provide a 2 - 3 sentence explanation of the project focus area. 
@@ -36,7 +35,7 @@ Tag as many project lead(s) as you see fit, keep in mind that consent should be 
 Tag any members that have expressed interested, or update list with any names based on feedback on the pull request.
 -->
 
-Name | GitHub Handle | PyLadies Chapter | Team Role |
+| Name | GitHub Handle | PyLadies Chapter | Team Role |
 | --| --| --| --|
 
 ## What are the initial unit(s) of work the project will target?
@@ -52,7 +51,6 @@ Answer the following:
 -->
 
 ## Is there anything else relevant to the scope of this project?
-
 
 cc/ @pyladies/pyladies-global-admin
 <!--
