@@ -1,0 +1,13 @@
+# Check Markdown files, including the ones in .github/.
+extensions = ["md"]
+hidden = true
+
+# Old meeting minutes are a historical record, so leave them as they were written.
+exclude_path = ["(^|/)council/meetings/(2019|2020)/"]
+
+# Web links to skip, as regular expressions. For links that work but always fail the check.
+exclude = []
+
+# Responses that count as a working link. 403 and 429 are how many sites turn away
+# automated checks, so they don't mean that the page is gone.
+accept = ["200..=299", "403", "429"]

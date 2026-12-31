@@ -1,0 +1,68 @@
+# Checks the web links in the docs once a week and lists broken ones in an issue.
+# There is only ever one open issue. Each run updates it, and closes it once every link works.
+# Links between files are checked on every commit, by the lychee hook in .pre-commit-config.yaml.
+#
+# Settings, such as links to skip, are in lychee.toml.
+# Run it now:   Actions tab > link-check > Run workflow
+
+name: link-check
+
+on:
+  schedule:
+    - cron: "23 9 * * 1" # Mondays at 09:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress .
+          output: ${{ runner.temp }}/report.md
+          checkbox: false
+          fail: false
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          REPORT: ${{ runner.temp }}/report.md
+          TITLE: Broken links in the docs
+        run: |
+          issue=$(gh issue list --app github-actions --state open --limit 100 \
+            --json number,title --jq 'map(select(.title == env.TITLE))[0].number // empty')
+
+          case "$EXIT_CODE" in
+            0) # Every link works.
+              if [ -n "$issue" ]; then
+                gh issue close "$issue" --comment "Every link works now."
+              fi
+              ;;
+            2) # At least one link is broken.
+              if [ -n "$issue" ]; then
+                gh issue edit "$issue" --body-file "$REPORT"
+              else
+                gh issue create --title "$TITLE" --body-file "$REPORT"
+              fi
+              ;;
+            *)
+              echo "::error::lychee could not run (exit code $EXIT_CODE). See the step above."
+              exit 1
+              ;;
+          esac

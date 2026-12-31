@@ -1,0 +1,7 @@
+# Oldest uv version allowed
+required-version = ">=0.10.0"
+ 
+# Skip package releases less than a week old, so a broken or malicious release
+# has time to be caught before anyone installs it.
+exclude-newer = "7 days"
+ 
