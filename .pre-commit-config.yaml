@@ -1,0 +1,20 @@
+# Old meeting minutes are a historical record, so leave them as they were written.
+exclude: ^council/meetings/(2019|2020)/
+
+repos:
+  # Markdown style, line length, and capitalization of names like "PyLadies".
+  # The rules live in .markdownlint-cli2.yaml.
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+        args: [--fix]
+
+  # Common misspellings. It reports them but doesn't change the file.
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        types: [markdown]
+        # Words to allow, in lowercase, separated by commas.
+        args: ["--ignore-words-list=re-use"]

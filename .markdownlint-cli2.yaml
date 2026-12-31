@@ -1,0 +1,57 @@
+# Markdown rules, used by the markdownlint-cli2 hook in .pre-commit-config.yaml.
+# Every rule is on by default; only the changes are listed here.
+# Rule reference: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+
+config:
+  # Line length. A long URL at the end of a line is always allowed.
+  MD013:
+    line_length: 100
+    code_blocks: false
+    tables: false
+
+  # Names that must be capitalized exactly like this. Add new ones to the list.
+  # Link targets and `code` are not checked. The lowercase entries are the places
+  # where lowercase is right. For any other exception, such as a repo name, use `code`.
+  MD044:
+    code_blocks: false
+    html_elements: false
+    names:
+      - PyLadies
+      - "@pyladies"
+      - "@pyladies/pyladies"
+      - "#pyladies"
+      - pyladies.com
+      - github.com/pyladies
+      - github.com/pyladies/pyladies
+      - PyCon
+      - GitHub
+      - github.com
+      - pyladies-support
+      - pyladies-kit
+      - pyladies/pyladies
+      - pyladies/info
+
+  # Allow the same heading twice if it's under different parents, as in meeting notes.
+  MD024:
+    siblings_only: true
+
+  # Raw HTML isn't allowed, which also catches <placeholders> that GitHub would hide.
+  # These tags are the exceptions.
+  MD033:
+    allowed_elements: [br, img]
+
+  # Tables need a pipe at both ends of each row, but columns don't have to line up.
+  MD055:
+    style: leading_and_trailing
+  MD060: false
+
+overrides:
+  # GitHub shows every line break in an issue, so don't make people wrap templates.
+  # The template's "title:" is the issue title, not a heading in the body.
+  - filter: [".github/**"]
+    combine: merge
+    config:
+      MD013: false
+      MD025:
+        front_matter_title: ""
+      MD041: false

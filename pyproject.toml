@@ -1,0 +1,10 @@
+# Note: `scripts/` isn't covered here. Each has its own requirements.txt.
+ 
+[project]
+name = "global-organizing"
+version = "0"
+description = "Tools for working on the PyLadies global organizing docs"
+requires-python = ">=3.13"
+ 
+[dependency-groups]
+dev = ["pre-commit>=4"]
